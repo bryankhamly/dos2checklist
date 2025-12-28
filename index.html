@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divinity: Original Sin 2 - Max XP Quest Checklist</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e4e4e4;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.2) 0%, transparent 100%);
+            border-bottom: 2px solid #d4af37;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+        
+        /* Setup Panel */
+        .setup-panel {
+            background: linear-gradient(135deg, #2a3a4a 0%, #1a2a3a 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #3a4a5a;
+        }
+        
+        .setup-panel h3 {
+            color: #7eb8da;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .setup-panel p {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        
+        .setup-panel a {
+            color: #7eb8da;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #3a4a5a;
+            border-radius: 5px;
+            background: #1a1a2e;
+            color: #e4e4e4;
+            font-size: 1rem;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #7eb8da;
+        }
+        
+        .setup-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .sync-status.connected {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            color: #7dce82;
+        }
+        
+        .sync-status.disconnected {
+            background: rgba(255, 152, 0, 0.2);
+            border: 1px solid #ff9800;
+            color: #ffb74d;
+        }
+        
+        .sync-status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #ef9a9a;
+        }
+        
+        .sync-status.syncing {
+            background: rgba(33, 150, 243, 0.2);
+            border: 1px solid #2196f3;
+            color: #90caf9;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .progress-bar-container {
+            background: #2a2a4a;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #3a3a5a;
+        }
+        
+        .progress-bar-container h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: #1a1a2e;
+            border-radius: 5px;
+            height: 25px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #d4af37, #f4cf67);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, #2d4a3e 0%, #1a3a2e 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .tips-section h2 {
+            color: #4caf50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips-section ul {
+            list-style: none;
+        }
+        
+        .tips-section li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .tips-section li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+        
+        .tips-section strong {
+            color: #7dce82;
+        }
+        
+        .act-section {
+            background: #2a2a4a;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #3a3a5a;
+        }
+        
+        .act-header {
+            background: linear-gradient(90deg, #3a3a5a, #2a2a4a);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        .act-header:hover {
+            background: linear-gradient(90deg, #4a4a6a, #3a3a5a);
+        }
+        
+        .act-header h2 {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+        
+        .act-header .act-progress {
+            background: #1a1a2e;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .act-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .act-content.open {
+            max-height: 5000px;
+            padding: 20px;
+        }
+        
+        .location-section {
+            margin-bottom: 25px;
+        }
+        
+        .location-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #3a3a5a;
+        }
+        
+        .location-header h3 {
+            color: #7eb8da;
+            font-size: 1.1rem;
+        }
+        
+        .level-badge {
+            background: #0f3460;
+            color: #7eb8da;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .quest-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px;
+            margin: 5px 0;
+            background: #1e1e3e;
+            border-radius: 5px;
+            transition: all 0.2s ease;
+        }
+        
+        .quest-item:hover {
+            background: #2e2e4e;
+            transform: translateX(5px);
+        }
+        
+        .quest-item.completed {
+            opacity: 0.6;
+            background: #1a2a1a;
+        }
+        
+        .quest-item.completed .quest-name {
+            text-decoration: line-through;
+            color: #666;
+        }
+        
+        .quest-checkbox {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #d4af37;
+            flex-shrink: 0;
+        }
+        
+        .quest-info {
+            flex: 1;
+        }
+        
+        .quest-name {
+            font-weight: bold;
+            color: #e4e4e4;
+        }
+        
+        .quest-desc {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .important-quest .quest-name {
+            color: #f4cf67;
+        }
+        
+        .important-quest .quest-name::after {
+            content: " ⚠️";
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .summary-table th {
+            background: #d4af37;
+            color: #1a1a2e;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .summary-table td {
+            padding: 12px;
+            border-bottom: 1px solid #3a3a5a;
+        }
+        
+        .summary-table tr:hover td {
+            background: #2e2e4e;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: #d4af37;
+            color: #1a1a2e;
+        }
+        
+        .btn-primary:hover {
+            background: #f4cf67;
+        }
+        
+        .btn-secondary {
+            background: #3a3a5a;
+            color: #e4e4e4;
+        }
+        
+        .btn-secondary:hover {
+            background: #4a4a6a;
+        }
+        
+        .btn-danger {
+            background: #8b0000;
+            color: #e4e4e4;
+        }
+        
+        .btn-danger:hover {
+            background: #a00000;
+        }
+        
+        .btn-success {
+            background: #2e7d32;
+            color: #e4e4e4;
+        }
+        
+        .btn-success:hover {
+            background: #388e3c;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .share-link {
+            background: #1a1a2e;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .share-link input {
+            width: calc(100% - 80px);
+            padding: 8px;
+            border: 1px solid #3a4a5a;
+            border-radius: 3px;
+            background: #2a2a4a;
+            color: #e4e4e4;
+        }
+        
+        .share-link button {
+            width: 70px;
+            margin-left: 10px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .act-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .setup-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ Divinity: Original Sin 2 ⚔️</h1>
+            <p class="subtitle">Definitive Edition - Maximum XP Quest Checklist</p>
+        </header>
+        
+        <!-- JSONBin Setup Panel -->
+        <div class="setup-panel" id="setupPanel">
+            <h3>☁️ Cloud Sync Setup</h3>
+            <p>
+                To save progress that syncs across devices and users, you need a free 
+                <a href="https://jsonbin.io" target="_blank">JSONBin.io</a> account. 
+                <strong>First time?</strong> Just enter your API key and click "Create New Checklist". 
+                <strong>Returning?</strong> Enter both your API key and Bin ID.
+            </p>
+            
+            <div class="input-group">
+                <label for="apiKey">API Key (X-Master-Key) - Get from jsonbin.io dashboard</label>
+                <input type="password" id="apiKey" placeholder="$2a$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+            </div>
+            
+            <div class="input-group">
+                <label for="binId">Bin ID (leave empty to create new, or paste existing to load)</label>
+                <input type="text" id="binId" placeholder="e.g., 6789abcd1234ef5678901234">
+            </div>
+            
+            <div class="setup-buttons">
+                <button class="btn btn-primary" onclick="connectOrCreate()">🔗 Connect / Create</button>
+                <button class="btn btn-secondary" onclick="useLocalOnly()">💾 Use Local Storage Only</button>
+            </div>
+            
+            <div class="share-link" id="shareLink">
+                <label style="display: block; margin-bottom: 5px; color: #7dce82;">✅ Share this link (others will need the API key too):</label>
+                <input type="text" id="shareLinkUrl" readonly>
+                <button class="btn btn-secondary" onclick="copyShareLink()">Copy</button>
+            </div>
+        </div>
+        
+        <!-- Sync Status -->
+        <div class="sync-status disconnected" id="syncStatus">
+            <span class="status-dot"></span>
+            <span id="syncStatusText">Not connected - using local storage</span>
+            <button class="btn btn-secondary" style="margin-left: auto; padding: 5px 10px;" onclick="toggleSetup()">⚙️ Setup</button>
+        </div>
+        
+        <div class="progress-bar-container">
+            <h3>📊 Overall Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total Quests</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="remainingCount">0</div>
+                    <div class="stat-label">Remaining</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">📂 Expand All</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">📁 Collapse All</button>
+            <button class="btn btn-success" onclick="manualSync()" id="syncBtn">🔄 Sync Now</button>
+            <button class="btn btn-danger" onclick="resetProgress()">🗑️ Reset Progress</button>
+        </div>
+        
+        <div class="tips-section">
+            <h2>💡 XP Maximization Tips</h2>
+            <ul>
+                <li><strong>Complete all quest objectives before turning in</strong> - always get dialogue/persuasion XP first</li>
+                <li><strong>Kill NPCs after exhausting their quest value</strong> - once quests are complete, most give XP on death</li>
+                <li><strong>Save the Djinn Lamp (Wishful Thinking) for level 21-22</strong> - XP scales with your level!</li>
+                <li><strong>Use persuasion options</strong> - many NPCs give bonus XP when persuaded</li>
+                <li><strong>Red Prince is recommended</strong> - his quests give ~163K extra XP unavailable otherwise</li>
+                <li><strong>Clear each act before leaving</strong> - NPCs don't carry over (except ship companions)</li>
+                <li><strong>Learn Spirit Vision early in Act 2</strong> - required for many quests and ghost interactions</li>
+                <li><strong>Level 22 is the practical maximum</strong> (~22.45M XP) in Definitive Edition</li>
+            </ul>
+        </div>
+        
+        <!-- ACT 1 -->
+        <div class="act-section">
+            <div class="act-header" onclick="toggleAct(this)">
+                <h2>🏰 ACT 1: FORT JOY (Levels 1-8)</h2>
+                <span class="act-progress" data-act="act1">0/0</span>
+            </div>
+            <div class="act-content open" data-act="act1">
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>The Hold</h3>
+                        <span class="level-badge">Level 1</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q1">
+                        <div class="quest-info">
+                            <span class="quest-name">Troubled Waters</span>
+                            <div class="quest-desc">Complete tutorial, talk to all NPCs, loot everything</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q2">
+                        <div class="quest-info">
+                            <span class="quest-name">Recruit Companions</span>
+                            <div class="quest-desc">Talk to Ifan, Lohse, Beast, Sebille, Red Prince, Fane</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Fort Joy Beach & Ghetto</h3>
+                        <span class="level-badge">Levels 2-3</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q3">
+                        <div class="quest-info">
+                            <span class="quest-name">Void-Turtles</span>
+                            <div class="quest-desc">Kill turtles on the beach for early XP</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q4">
+                        <div class="quest-info">
+                            <span class="quest-name">Every Mother's Nightmare</span>
+                            <div class="quest-desc">Talk to Fara about her son Jeth, resolve quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q5">
+                        <div class="quest-info">
+                            <span class="quest-name">The Shakedown</span>
+                            <div class="quest-desc">Encounter thugs near Elodi, persuade then kill for max XP</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q6">
+                        <div class="quest-info">
+                            <span class="quest-name">The Murderous Gheist</span>
+                            <div class="quest-desc">Get Migo's Ring, give Yarrow Flower to Migo, talk to Magister Yarrow</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q7">
+                        <div class="quest-info">
+                            <span class="quest-name">The Teleporter</span>
+                            <div class="quest-desc">Get Teleportation Gloves from crocodile area</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q8">
+                        <div class="quest-info">
+                            <span class="quest-name">Venomous Amphibians</span>
+                            <div class="quest-desc">Kill frogs near Mody's hiding spot</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q9">
+                        <div class="quest-info">
+                            <span class="quest-name">The Imprisoned Elf (Amyro)</span>
+                            <div class="quest-desc">Find Stingtail, get oranges for Griff, free Amyro</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q10">
+                        <div class="quest-info">
+                            <span class="quest-name">Arena of Fort Joy</span>
+                            <div class="quest-desc">Win arena fight in the ghetto</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q11">
+                        <div class="quest-info">
+                            <span class="quest-name">Sparkler Card from Dain</span>
+                            <div class="quest-desc">Help Dr. Leste cure Dain with alcohol, heal Dain for extra XP</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Fort Joy Dungeons</h3>
+                        <span class="level-badge">Levels 4-5</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q12">
+                        <div class="quest-info">
+                            <span class="quest-name">Royal Fire Slugs</span>
+                            <div class="quest-desc">Kill slugs in the caves</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q13">
+                        <div class="quest-info">
+                            <span class="quest-name">Magister Houndmaster</span>
+                            <div class="quest-desc">Fight in Fort Joy dungeon</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q14">
+                        <div class="quest-info">
+                            <span class="quest-name">Finding Emmie</span>
+                            <div class="quest-desc">Find the dog, can pet or kill Source Hounds</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q15">
+                        <div class="quest-info">
+                            <span class="quest-name">Withermoore's Soul Jar</span>
+                            <div class="quest-desc">Find Withermoore, destroy his soul jar</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q16">
+                        <div class="quest-info">
+                            <span class="quest-name">Tyrant's Stride</span>
+                            <div class="quest-desc">First piece of Braccus Rex armor set</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q17">
+                        <div class="quest-info">
+                            <span class="quest-name">Kniles the Flenser</span>
+                            <div class="quest-desc">Kill Kniles in the dungeon</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q18">
+                        <div class="quest-info">
+                            <span class="quest-name">High Judge Orivand</span>
+                            <div class="quest-desc">Kill the judge</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q19">
+                        <div class="quest-info">
+                            <span class="quest-name">Clear Remaining Magisters</span>
+                            <div class="quest-desc">Kill all magisters in the fort for XP</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Hollow Marshes</h3>
+                        <span class="level-badge">Levels 6-8</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q20">
+                        <div class="quest-info">
+                            <span class="quest-name">Tracks of Tyrant</span>
+                            <div class="quest-desc">Find more Braccus Rex armor pieces</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q21">
+                        <div class="quest-info">
+                            <span class="quest-name">Decomposing Undead</span>
+                            <div class="quest-desc">Fight undead in the marshes</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q22">
+                        <div class="quest-info">
+                            <span class="quest-name">Amadia's Sanctuary</span>
+                            <div class="quest-desc">Find the sanctuary, remove source collars</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q23">
+                        <div class="quest-info">
+                            <span class="quest-name">Healing Touch</span>
+                            <div class="quest-desc">Help injured seekers</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q24">
+                        <div class="quest-info">
+                            <span class="quest-name">Void Salamanders</span>
+                            <div class="quest-desc">Kill salamanders</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q25">
+                        <div class="quest-info">
+                            <span class="quest-name">Vault of Braccus Rex</span>
+                            <div class="quest-desc">Complete the vault dungeon, get Tyrant's Helm</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q26">
+                        <div class="quest-info">
+                            <span class="quest-name">Most Dangerous When Cornered</span>
+                            <div class="quest-desc">Complete this quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q27">
+                        <div class="quest-info">
+                            <span class="quest-name">The Burning Pigs</span>
+                            <div class="quest-desc">Bless the burning pigs to free them</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q28">
+                        <div class="quest-info">
+                            <span class="quest-name">Gargoyle Maze</span>
+                            <div class="quest-desc">Navigate the maze, get Tyrant's Glove</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q29">
+                        <div class="quest-info">
+                            <span class="quest-name">Braccus Rex Tower</span>
+                            <div class="quest-desc">Complete the tower</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q30">
+                        <div class="quest-info">
+                            <span class="quest-name">A Fate Worse Than Death</span>
+                            <div class="quest-desc">Free or kill Gratiana</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q31">
+                        <div class="quest-info">
+                            <span class="quest-name">Voidwoken Deep-dweller</span>
+                            <div class="quest-desc">Kill the large void creature</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q32">
+                        <div class="quest-info">
+                            <span class="quest-name">The Purged Dragon</span>
+                            <div class="quest-desc">Find Slane, get wand from Radeka</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q33">
+                        <div class="quest-info">
+                            <span class="quest-name">Radeka the Witch</span>
+                            <div class="quest-desc">Kill Radeka</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q34">
+                        <div class="quest-info">
+                            <span class="quest-name">Slane the Winter Dragon</span>
+                            <div class="quest-desc">Free or kill Slane</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q35">
+                        <div class="quest-info">
+                            <span class="quest-name">Bishop Alexandar & Voidwoken Drillworm</span>
+                            <div class="quest-desc">Final Act 1 boss fight</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Lady Vengeance</h3>
+                        <span class="level-badge">Levels 8-9</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q36">
+                        <div class="quest-info">
+                            <span class="quest-name">Escape the Ship</span>
+                            <div class="quest-desc">Complete Lady Vengeance sequence</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act1" data-id="q37">
+                        <div class="quest-info">
+                            <span class="quest-name">Force Dallis to Retreat</span>
+                            <div class="quest-desc">Survive the attack on Lady Vengeance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACT 2 -->
+        <div class="act-section">
+            <div class="act-header" onclick="toggleAct(this)">
+                <h2>🌊 ACT 2: REAPER'S COAST (Levels 9-17)</h2>
+                <span class="act-progress" data-act="act2">0/0</span>
+            </div>
+            <div class="act-content" data-act="act2">
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Reaper's Coast Beach</h3>
+                        <span class="level-badge">Levels 9-10</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q38">
+                        <div class="quest-info">
+                            <span class="quest-name">Vicious Voidlings</span>
+                            <div class="quest-desc">Kill voidwoken on the beach</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q39">
+                        <div class="quest-info">
+                            <span class="quest-name">They Shall Not Pass</span>
+                            <div class="quest-desc">Help Mari cross the bridge</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q40">
+                        <div class="quest-info">
+                            <span class="quest-name">The Wrecked Caravan</span>
+                            <div class="quest-desc">Investigate the magister caravan</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q41">
+                        <div class="quest-info">
+                            <span class="quest-name">Counting Your Chickens</span>
+                            <div class="quest-desc">(Pet Pal) Help the chickens find their egg</div>
+                        </div>
+                    </div>
+                    <div class="quest-item important-quest">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q42">
+                        <div class="quest-info">
+                            <span class="quest-name">Powerful Awakening - Siva (PRIORITY!)</span>
+                            <div class="quest-desc">Save Siva, learn Spirit Vision - REQUIRED for many quests!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Driftwood</h3>
+                        <span class="level-badge">Levels 10-12</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q43">
+                        <div class="quest-info">
+                            <span class="quest-name">A Man and His Dog</span>
+                            <div class="quest-desc">Help beggar with sick dog</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q44">
+                        <div class="quest-info">
+                            <span class="quest-name">Hide and Seek</span>
+                            <div class="quest-desc">Find the children</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q45">
+                        <div class="quest-info">
+                            <span class="quest-name">Burying the Past</span>
+                            <div class="quest-desc">Complete graveyard quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q46">
+                        <div class="quest-info">
+                            <span class="quest-name">Grebb the Scholar</span>
+                            <div class="quest-desc">Help Grebb in the warehouse</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q47">
+                        <div class="quest-info">
+                            <span class="quest-name">Love Has a Price</span>
+                            <div class="quest-desc">Complete in Black Bull tavern</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q48">
+                        <div class="quest-info">
+                            <span class="quest-name">Strange Cargo</span>
+                            <div class="quest-desc">Investigate the warehouse</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q49">
+                        <div class="quest-info">
+                            <span class="quest-name">Missing Magisters</span>
+                            <div class="quest-desc">Find out what happened to the magisters</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q50">
+                        <div class="quest-info">
+                            <span class="quest-name">A Web of Desire</span>
+                            <div class="quest-desc">Complete in Undertavern</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q51">
+                        <div class="quest-info">
+                            <span class="quest-name">Red Ink in the Ledger</span>
+                            <div class="quest-desc">Investigate Lohar's business</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q52">
+                        <div class="quest-info">
+                            <span class="quest-name">Aggressive Takeover</span>
+                            <div class="quest-desc">Investigate attack location for Garven</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q53">
+                        <div class="quest-info">
+                            <span class="quest-name">The Driftwood Arena</span>
+                            <div class="quest-desc">Win all arena fights</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q54">
+                        <div class="quest-info">
+                            <span class="quest-name">The Snoozing Adventurer</span>
+                            <div class="quest-desc">Wake the sleeping adventurer</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q55">
+                        <div class="quest-info">
+                            <span class="quest-name">Lost and Found</span>
+                            <div class="quest-desc">Help Lagan find wedding ring</div>
+                        </div>
+                    </div>
+                    <div class="quest-item important-quest">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q56">
+                        <div class="quest-info">
+                            <span class="quest-name">Wishful Thinking (SAVE FOR LVL 21-22!)</span>
+                            <div class="quest-desc">Find Djinn lamp - DO NOT complete until end game!</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q57">
+                        <div class="quest-info">
+                            <span class="quest-name">The Burning Prophet</span>
+                            <div class="quest-desc">Light all statues with fireball simultaneously</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q58">
+                        <div class="quest-info">
+                            <span class="quest-name">The Law of the Order</span>
+                            <div class="quest-desc">Work with Magister Reimond</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q59">
+                        <div class="quest-info">
+                            <span class="quest-name">Shadow over Driftwood</span>
+                            <div class="quest-desc">Investigate Mordus</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q60">
+                        <div class="quest-info">
+                            <span class="quest-name">Wrecker Cave Depths</span>
+                            <div class="quest-desc">Explore and clear the cave</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q61">
+                        <div class="quest-info">
+                            <span class="quest-name">Mord'Akaim</span>
+                            <div class="quest-desc">Kill Mordus and his minions</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q62">
+                        <div class="quest-info">
+                            <span class="quest-name">Drowning Her Sorrows</span>
+                            <div class="quest-desc">Help the drowning woman</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Stonegarden</h3>
+                        <span class="level-badge">Levels 12-13</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q63">
+                        <div class="quest-info">
+                            <span class="quest-name">Stranger in Strange Lands</span>
+                            <div class="quest-desc">Meet Tarquin in graveyard</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q64">
+                        <div class="quest-info">
+                            <span class="quest-name">Speaking in Forked Tongues</span>
+                            <div class="quest-desc">Talk to lizard spirits</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q65">
+                        <div class="quest-info">
+                            <span class="quest-name">Heroes' Rest</span>
+                            <div class="quest-desc">Investigate the sarcophagus</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q66">
+                        <div class="quest-info">
+                            <span class="quest-name">Popularity Contest</span>
+                            <div class="quest-desc">Complete ghost voting quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q67">
+                        <div class="quest-info">
+                            <span class="quest-name">Opposites Attract</span>
+                            <div class="quest-desc">Help the lovers</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q68">
+                        <div class="quest-info">
+                            <span class="quest-name">An Existential Crisis</span>
+                            <div class="quest-desc">Dig up Crispin</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q69">
+                        <div class="quest-info">
+                            <span class="quest-name">All in the Family</span>
+                            <div class="quest-desc">Complete Tarquin's family crypt quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q70">
+                        <div class="quest-info">
+                            <span class="quest-name">A Generous Offer</span>
+                            <div class="quest-desc">Accept Ryker's quest for tablet</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q71">
+                        <div class="quest-info">
+                            <span class="quest-name">The Midnight Oil</span>
+                            <div class="quest-desc">Get tablet from Blackpit mines</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q72">
+                        <div class="quest-info">
+                            <span class="quest-name">The Reluctant Servants</span>
+                            <div class="quest-desc">Free Ryker's servants</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Blackpits</h3>
+                        <span class="level-badge">Levels 13-16</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q73">
+                        <div class="quest-info">
+                            <span class="quest-name">Blackpits Gate</span>
+                            <div class="quest-desc">Enter the Blackpits area</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q74">
+                        <div class="quest-info">
+                            <span class="quest-name">A Danger to Herself and Others</span>
+                            <div class="quest-desc">Help Greggorio with injured person</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q75">
+                        <div class="quest-info">
+                            <span class="quest-name">No Way Out</span>
+                            <div class="quest-desc">Help magisters in burning building</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q76">
+                        <div class="quest-info">
+                            <span class="quest-name">On the Ropes</span>
+                            <div class="quest-desc">If Hannag survives, get this quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q77">
+                        <div class="quest-info">
+                            <span class="quest-name">Window of Opportunity</span>
+                            <div class="quest-desc">Complete magister infiltration</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q78">
+                        <div class="quest-info">
+                            <span class="quest-name">The Three Altars</span>
+                            <div class="quest-desc">Find and activate all three altars</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q79">
+                        <div class="quest-info">
+                            <span class="quest-name">Dark Dealings in the Blackpits</span>
+                            <div class="quest-desc">Complete the main Blackpits quest (level 16)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Cloisterwood</h3>
+                        <span class="level-badge">Levels 13-14</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q80">
+                        <div class="quest-info">
+                            <span class="quest-name">The Ugly Little Bird</span>
+                            <div class="quest-desc">(Pet Pal) Find phoenix Ferno, set on fire</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q81">
+                        <div class="quest-info">
+                            <span class="quest-name">Treated Like Cattle</span>
+                            <div class="quest-desc">Help polymorphed cows</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q82">
+                        <div class="quest-info">
+                            <span class="quest-name">Business Rivals</span>
+                            <div class="quest-desc">Kill one or both trolls on bridges</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q83">
+                        <div class="quest-info">
+                            <span class="quest-name">Eithne the Trader</span>
+                            <div class="quest-desc">Meet the undead trader</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q84">
+                        <div class="quest-info">
+                            <span class="quest-name">Powerful Awakening - Hannag</span>
+                            <div class="quest-desc">Learn source from Hannag</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q85">
+                        <div class="quest-info">
+                            <span class="quest-name">A Taste of Freedom</span>
+                            <div class="quest-desc">Find the Lich, complete his quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q86">
+                        <div class="quest-info">
+                            <span class="quest-name">Alice Alisceon</span>
+                            <div class="quest-desc">Defeat the mad witch (level 14)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q87">
+                        <div class="quest-info">
+                            <span class="quest-name">Lamenting Abomination</span>
+                            <div class="quest-desc">Kill the massive creature</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Sawmill & Paradise Downs</h3>
+                        <span class="level-badge">Levels 14-15</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q88">
+                        <div class="quest-info">
+                            <span class="quest-name">Trial for All Seasons</span>
+                            <div class="quest-desc">Complete altar puzzle</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q89">
+                        <div class="quest-info">
+                            <span class="quest-name">A Rare Prey</span>
+                            <div class="quest-desc">Hunt with hunters</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q90">
+                        <div class="quest-info">
+                            <span class="quest-name">Burial Rites</span>
+                            <div class="quest-desc">Help bury the dead</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q91">
+                        <div class="quest-info">
+                            <span class="quest-name">The Elven Seer</span>
+                            <div class="quest-desc">Find the seer</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q92">
+                        <div class="quest-info">
+                            <span class="quest-name">Roost Anlon</span>
+                            <div class="quest-desc">Kill Roost at sawmill</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q93">
+                        <div class="quest-info">
+                            <span class="quest-name">Old Flames</span>
+                            <div class="quest-desc">Complete the ghostly lovers quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q94">
+                        <div class="quest-info">
+                            <span class="quest-name">The Stoic Spirit</span>
+                            <div class="quest-desc">Talk to silent ghost</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q95">
+                        <div class="quest-info">
+                            <span class="quest-name">An Eye for an Eye</span>
+                            <div class="quest-desc">Revenge quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q96">
+                        <div class="quest-info">
+                            <span class="quest-name">Press-ganged</span>
+                            <div class="quest-desc">Free enslaved workers</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q97">
+                        <div class="quest-info">
+                            <span class="quest-name">The Bark's Bite</span>
+                            <div class="quest-desc">Help the spirit in the log</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q98">
+                        <div class="quest-info">
+                            <span class="quest-name">Finder's Fee</span>
+                            <div class="quest-desc">Return Mummie Dearest's head to paladins</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q99">
+                        <div class="quest-info">
+                            <span class="quest-name">No Laughing Matter</span>
+                            <div class="quest-desc">Complete jester ghost quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q100">
+                        <div class="quest-info">
+                            <span class="quest-name">Bitter Tonic</span>
+                            <div class="quest-desc">Investigate the poisoning</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q101">
+                        <div class="quest-info">
+                            <span class="quest-name">Unlikely Lovers</span>
+                            <div class="quest-desc">Help Almira at Paradise Downs</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q102">
+                        <div class="quest-info">
+                            <span class="quest-name">Harbinger of Doom</span>
+                            <div class="quest-desc">Kill the harbinger for Almira</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Bloodmoon Island</h3>
+                        <span class="level-badge">Level 16</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q103">
+                        <div class="quest-info">
+                            <span class="quest-name">The Advocate</span>
+                            <div class="quest-desc">Meet the demon, decide his fate</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q104">
+                        <div class="quest-info">
+                            <span class="quest-name">A Hunter of Wicked Things</span>
+                            <div class="quest-desc">Help Jahan hunt demons</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q105">
+                        <div class="quest-info">
+                            <span class="quest-name">The Secrets of Bloodmoon Island</span>
+                            <div class="quest-desc">Find hidden archives</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q106">
+                        <div class="quest-info">
+                            <span class="quest-name">The Forgotten and The Damned</span>
+                            <div class="quest-desc">Complete all vault quests</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q107">
+                        <div class="quest-info">
+                            <span class="quest-name">Delusions of Grandeur</span>
+                            <div class="quest-desc">Vault quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q108">
+                        <div class="quest-info">
+                            <span class="quest-name">Bound by Pain</span>
+                            <div class="quest-desc">Vault quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q109">
+                        <div class="quest-info">
+                            <span class="quest-name">Silent as the Grave</span>
+                            <div class="quest-desc">Vault quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q110">
+                        <div class="quest-info">
+                            <span class="quest-name">Doctor's Orders</span>
+                            <div class="quest-desc">Learn demon's name from ancestor tree</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act2" data-id="q111">
+                        <div class="quest-info">
+                            <span class="quest-name">The Druid</span>
+                            <div class="quest-desc">Complete druid's quest</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACT 3 -->
+        <div class="act-section">
+            <div class="act-header" onclick="toggleAct(this)">
+                <h2>🏝️ ACT 3: NAMELESS ISLE (Levels 16-18)</h2>
+                <span class="act-progress" data-act="act3">0/0</span>
+            </div>
+            <div class="act-content" data-act="act3">
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Nameless Isle Exploration</h3>
+                        <span class="level-badge">Levels 16-17</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q112">
+                        <div class="quest-info">
+                            <span class="quest-name">A Familiar Face</span>
+                            <div class="quest-desc">Find Delorus (if saved in Act 1)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q113">
+                        <div class="quest-info">
+                            <span class="quest-name">Seeking Revenge</span>
+                            <div class="quest-desc">Complete revenge quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q114">
+                        <div class="quest-info">
+                            <span class="quest-name">Running Like Clockwork</span>
+                            <div class="quest-desc">Repair the clockwork mechanism</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q115">
+                        <div class="quest-info">
+                            <span class="quest-name">Drowned Temple</span>
+                            <div class="quest-desc">Explore and complete temple</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q116">
+                        <div class="quest-info">
+                            <span class="quest-name">Temple of Rhalic</span>
+                            <div class="quest-desc">Complete altar</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q117">
+                        <div class="quest-info">
+                            <span class="quest-name">Temple of Amadia (Up in the Clouds)</span>
+                            <div class="quest-desc">Complete altar, get Knight of Amadia's Gloves</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q118">
+                        <div class="quest-info">
+                            <span class="quest-name">Temple of Vrogir</span>
+                            <div class="quest-desc">Complete altar</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q119">
+                        <div class="quest-info">
+                            <span class="quest-name">Temple of Duna</span>
+                            <div class="quest-desc">Complete altar</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q120">
+                        <div class="quest-info">
+                            <span class="quest-name">Mother Tree</span>
+                            <div class="quest-desc">Meet and decide fate of Mother Tree</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q121">
+                        <div class="quest-info">
+                            <span class="quest-name">Shadow Prince</span>
+                            <div class="quest-desc">Confront Shadow Prince</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q122">
+                        <div class="quest-info">
+                            <span class="quest-name">The Watcher's Mercy</span>
+                            <div class="quest-desc">Complete watcher quest</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Academy & Arena</h3>
+                        <span class="level-badge">Level 18</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q123">
+                        <div class="quest-info">
+                            <span class="quest-name">Unlikely Patron</span>
+                            <div class="quest-desc">Meet the patron</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q124">
+                        <div class="quest-info">
+                            <span class="quest-name">The Sallow Man</span>
+                            <div class="quest-desc">Kill Sallow Man (or convince Alexandar)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q125">
+                        <div class="quest-info">
+                            <span class="quest-name">Bishop Alexandar</span>
+                            <div class="quest-desc">Kill or ally with Alexandar</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q126">
+                        <div class="quest-info">
+                            <span class="quest-name">Lunar Temple Puzzle</span>
+                            <div class="quest-desc">Solve moon phases puzzle</div>
+                        </div>
+                    </div>
+                    <div class="quest-item important-quest">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q127">
+                        <div class="quest-info">
+                            <span class="quest-name">The Academy (POINT OF NO RETURN!)</span>
+                            <div class="quest-desc">Enter and explore - complete everything else first!</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q128">
+                        <div class="quest-info">
+                            <span class="quest-name">Proving Ground</span>
+                            <div class="quest-desc">Complete the proving ground challenge</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q129">
+                        <div class="quest-info">
+                            <span class="quest-name">Key to Freedom</span>
+                            <div class="quest-desc">Get the key</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q130">
+                        <div class="quest-info">
+                            <span class="quest-name">Unscholarly Pursuits</span>
+                            <div class="quest-desc">Complete Academy exploration</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q131">
+                        <div class="quest-info">
+                            <span class="quest-name">Arena of the One</span>
+                            <div class="quest-desc">Compete in Arena, persuade companions to ally</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act3" data-id="q132">
+                        <div class="quest-info">
+                            <span class="quest-name">Defeat God Avatars</span>
+                            <div class="quest-desc">Kill the god manifestations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACT 4 -->
+        <div class="act-section">
+            <div class="act-header" onclick="toggleAct(this)">
+                <h2>🏛️ ACT 4: ARX (Levels 18-21+)</h2>
+                <span class="act-progress" data-act="act4">0/0</span>
+            </div>
+            <div class="act-content" data-act="act4">
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Arx Harbor & City</h3>
+                        <span class="level-badge">Levels 18-19</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q133">
+                        <div class="quest-info">
+                            <span class="quest-name">The Harbor</span>
+                            <div class="quest-desc">Clear harbor of enemies</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q134">
+                        <div class="quest-info">
+                            <span class="quest-name">Silence Broken</span>
+                            <div class="quest-desc">Help possessed girl from Bloodmoon Island</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q135">
+                        <div class="quest-info">
+                            <span class="quest-name">Outcast Hunters</span>
+                            <div class="quest-desc">Deal with the hunters</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q136">
+                        <div class="quest-info">
+                            <span class="quest-name">Clan War</span>
+                            <div class="quest-desc">Resolve dwarf clan conflict</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q137">
+                        <div class="quest-info">
+                            <span class="quest-name">The Execution</span>
+                            <div class="quest-desc">Witness or prevent execution</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q138">
+                        <div class="quest-info">
+                            <span class="quest-name">Mercy is Power</span>
+                            <div class="quest-desc">Make the merciful choice</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q139">
+                        <div class="quest-info">
+                            <span class="quest-name">The Last Stand of the Magisters</span>
+                            <div class="quest-desc">Clear magister headquarters</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q140">
+                        <div class="quest-info">
+                            <span class="quest-name">A King Reborn</span>
+                            <div class="quest-desc">Complete king's quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q141">
+                        <div class="quest-info">
+                            <span class="quest-name">Blood Dowry</span>
+                            <div class="quest-desc">Complete wedding quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q142">
+                        <div class="quest-info">
+                            <span class="quest-name">Secrets of the Dwarves</span>
+                            <div class="quest-desc">Uncover dwarf conspiracy</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q143">
+                        <div class="quest-info">
+                            <span class="quest-name">Missing Prisoners</span>
+                            <div class="quest-desc">Find the missing prisoners in sewers</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q144">
+                        <div class="quest-info">
+                            <span class="quest-name">Past Mistakes</span>
+                            <div class="quest-desc">Complete sewer quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q145">
+                        <div class="quest-info">
+                            <span class="quest-name">Karon the Mistake</span>
+                            <div class="quest-desc">Defeat Karon</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q146">
+                        <div class="quest-info">
+                            <span class="quest-name">Sanguinia Tell</span>
+                            <div class="quest-desc">Complete vampire quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q147">
+                        <div class="quest-info">
+                            <span class="quest-name">School's Out</span>
+                            <div class="quest-desc">Talk to little girl, find thieves guild</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q148">
+                        <div class="quest-info">
+                            <span class="quest-name">Old Means Gold</span>
+                            <div class="quest-desc">Complete antique quest</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Late Game Arx</h3>
+                        <span class="level-badge">Level 20+</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q149">
+                        <div class="quest-info">
+                            <span class="quest-name">Loic the Immaculate</span>
+                            <div class="quest-desc">Defeat Loic</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q150">
+                        <div class="quest-info">
+                            <span class="quest-name">Masterful Assassins</span>
+                            <div class="quest-desc">Survive assassination attempts</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q151">
+                        <div class="quest-info">
+                            <span class="quest-name">Thorny Suncaller</span>
+                            <div class="quest-desc">Defeat this enemy</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q152">
+                        <div class="quest-info">
+                            <span class="quest-name">Vault of Linder Kemm</span>
+                            <div class="quest-desc">Complete the vault</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q153">
+                        <div class="quest-info">
+                            <span class="quest-name">Finding Lord Arhu</span>
+                            <div class="quest-desc">Rescue Lord Arhu (great vendor!)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q154">
+                        <div class="quest-info">
+                            <span class="quest-name">The Consulate</span>
+                            <div class="quest-desc">Complete consulate quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q155">
+                        <div class="quest-info">
+                            <span class="quest-name">Craftsman of Dreams and Nightmares</span>
+                            <div class="quest-desc">Toyseller Sanders quest</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q156">
+                        <div class="quest-info">
+                            <span class="quest-name">Doctor's Orders (Finale)</span>
+                            <div class="quest-desc">Confront the Doctor (demon)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q157">
+                        <div class="quest-info">
+                            <span class="quest-name">Adramahlihk</span>
+                            <div class="quest-desc">Defeat the demon possessing Lohse</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q158">
+                        <div class="quest-info">
+                            <span class="quest-name">Kill Deactivated Moppets</span>
+                            <div class="quest-desc">Sanders house + beach behind school</div>
+                        </div>
+                    </div>
+                    <div class="quest-item important-quest">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q159">
+                        <div class="quest-info">
+                            <span class="quest-name">USE DJINN LAMP NOW!</span>
+                            <div class="quest-desc">Complete Wishful Thinking for maximum XP at high level!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3>Final Battle</h3>
+                        <span class="level-badge">Level 21</span>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q160">
+                        <div class="quest-info">
+                            <span class="quest-name">Hammerfall</span>
+                            <div class="quest-desc">Begin the final questline</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q161">
+                        <div class="quest-info">
+                            <span class="quest-name">Path of Blood Puzzle</span>
+                            <div class="quest-desc">Navigate the path</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q162">
+                        <div class="quest-info">
+                            <span class="quest-name">Source Puppets Levers</span>
+                            <div class="quest-desc">Solve lever puzzle (P-O-W-E-R)</div>
+                        </div>
+                    </div>
+                    <div class="quest-item important-quest">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q163">
+                        <div class="quest-info">
+                            <span class="quest-name">FINAL BATTLE</span>
+                            <div class="quest-desc">Defeat Dallis and Braccus Rex!</div>
+                        </div>
+                    </div>
+                    <div class="quest-item">
+                        <input type="checkbox" class="quest-checkbox" data-act="act4" data-id="q164">
+                        <div class="quest-info">
+                            <span class="quest-name">Choose Your Ending</span>
+                            <div class="quest-desc">Divine, Purge Source, Share Source, or Void</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Good luck, Godwoken! May your path to Divinity be filled with maximum experience! ⚔️</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Progress syncs to JSONBin.io when connected, or saved locally.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Configuration
+        let config = {
+            apiKey: '',
+            binId: '',
+            isConnected: false
+        };
+        
+        const JSONBIN_API = 'https://api.jsonbin.io/v3/b';
+        let syncTimeout = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL params for bin ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlBinId = urlParams.get('bin');
+            if (urlBinId) {
+                document.getElementById('binId').value = urlBinId;
+            }
+            
+            // Load saved config
+            const savedConfig = localStorage.getItem('dos2_jsonbin_config');
+            if (savedConfig) {
+                config = JSON.parse(savedConfig);
+                document.getElementById('apiKey').value = config.apiKey;
+                document.getElementById('binId').value = config.binId || urlBinId || '';
+                
+                if (config.apiKey && config.binId) {
+                    document.getElementById('setupPanel').classList.add('hidden');
+                    loadFromServer();
+                }
+            }
+            
+            // Load local progress as fallback
+            loadLocalProgress();
+            updateAllProgress();
+            
+            // Add event listeners to all checkboxes
+            document.querySelectorAll('.quest-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    this.closest('.quest-item').classList.toggle('completed', this.checked);
+                    saveProgress();
+                    updateAllProgress();
+                });
+            });
+        });
+        
+        function toggleSetup() {
+            document.getElementById('setupPanel').classList.toggle('hidden');
+        }
+        
+        async function connectOrCreate() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const binId = document.getElementById('binId').value.trim();
+            
+            if (!apiKey) {
+                alert('Please enter your JSONBin.io API key');
+                return;
+            }
+            
+            config.apiKey = apiKey;
+            
+            if (binId) {
+                // Load existing bin
+                config.binId = binId;
+                await loadFromServer();
+            } else {
+                // Create new bin
+                await createNewBin();
+            }
+            
+            localStorage.setItem('dos2_jsonbin_config', JSON.stringify(config));
+        }
+        
+        async function createNewBin() {
+            updateSyncStatus('syncing', 'Creating new checklist...');
+            
+            try {
+                const progress = getProgressData();
+                
+                const response = await fetch(JSONBIN_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': config.apiKey,
+                        'X-Bin-Name': 'DOS2 Quest Checklist'
+                    },
+                    body: JSON.stringify({ progress, lastUpdated: new Date().toISOString() })
+                });
+                
+                if (!response.ok) throw new Error('Failed to create bin');
+                
+                const data = await response.json();
+                config.binId = data.metadata.id;
+                config.isConnected = true;
+                
+                document.getElementById('binId').value = config.binId;
+                localStorage.setItem('dos2_jsonbin_config', JSON.stringify(config));
+                
+                // Show share link
+                const shareUrl = `${window.location.origin}${window.location.pathname}?bin=${config.binId}`;
+                document.getElementById('shareLinkUrl').value = shareUrl;
+                document.getElementById('shareLink').style.display = 'block';
+                
+                updateSyncStatus('connected', `Connected! Bin ID: ${config.binId.substring(0, 8)}...`);
+                document.getElementById('setupPanel').classList.add('hidden');
+                
+            } catch (error) {
+                updateSyncStatus('error', 'Failed to create: ' + error.message);
+            }
+        }
+        
+        async function loadFromServer() {
+            if (!config.apiKey || !config.binId) return;
+            
+            updateSyncStatus('syncing', 'Loading from server...');
+            
+            try {
+                const response = await fetch(`${JSONBIN_API}/${config.binId}/latest`, {
+                    headers: {
+                        'X-Master-Key': config.apiKey
+                    }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load bin');
+                
+                const data = await response.json();
+                const progress = data.record.progress || {};
+                
+                // Apply progress to checkboxes
+                document.querySelectorAll('.quest-checkbox').forEach(checkbox => {
+                    const id = checkbox.dataset.id;
+                    if (progress[id]) {
+                        checkbox.checked = true;
+                        checkbox.closest('.quest-item').classList.add('completed');
+                    } else {
+                        checkbox.checked = false;
+                        checkbox.closest('.quest-item').classList.remove('completed');
+                    }
+                });
+                
+                config.isConnected = true;
+                updateAllProgress();
+                
+                // Show share link
+                const shareUrl = `${window.location.origin}${window.location.pathname}?bin=${config.binId}`;
+                document.getElementById('shareLinkUrl').value = shareUrl;
+                document.getElementById('shareLink').style.display = 'block';
+                
+                updateSyncStatus('connected', `Connected! Last sync: ${new Date(data.record.lastUpdated).toLocaleTimeString()}`);
+                document.getElementById('setupPanel').classList.add('hidden');
+                
+            } catch (error) {
+                updateSyncStatus('error', 'Failed to load: ' + error.message);
+                config.isConnected = false;
+            }
+        }
+        
+        async function saveToServer() {
+            if (!config.isConnected || !config.apiKey || !config.binId) return;
+            
+            updateSyncStatus('syncing', 'Saving...');
+            
+            try {
+                const progress = getProgressData();
+                
+                const response = await fetch(`${JSONBIN_API}/${config.binId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': config.apiKey
+                    },
+                    body: JSON.stringify({ progress, lastUpdated: new Date().toISOString() })
+                });
+                
+                if (!response.ok) throw new Error('Failed to save');
+                
+                updateSyncStatus('connected', `Saved! ${new Date().toLocaleTimeString()}`);
+                
+            } catch (error) {
+                updateSyncStatus('error', 'Failed to save: ' + error.message);
+            }
+        }
+        
+        function getProgressData() {
+            const progress = {};
+            document.querySelectorAll('.quest-checkbox').forEach(checkbox => {
+                progress[checkbox.dataset.id] = checkbox.checked;
+            });
+            return progress;
+        }
+        
+        function saveProgress() {
+            // Always save locally
+            const progress = getProgressData();
+            localStorage.setItem('dos2_quest_progress', JSON.stringify(progress));
+            
+            // Debounce server save
+            if (config.isConnected) {
+                clearTimeout(syncTimeout);
+                syncTimeout = setTimeout(saveToServer, 1000);
+            }
+        }
+        
+        function loadLocalProgress() {
+            const saved = localStorage.getItem('dos2_quest_progress');
+            if (saved && !config.isConnected) {
+                const progress = JSON.parse(saved);
+                document.querySelectorAll('.quest-checkbox').forEach(checkbox => {
+                    if (progress[checkbox.dataset.id]) {
+                        checkbox.checked = true;
+                        checkbox.closest('.quest-item').classList.add('completed');
+                    }
+                });
+            }
+        }
+        
+        function useLocalOnly() {
+            config.isConnected = false;
+            document.getElementById('setupPanel').classList.add('hidden');
+            updateSyncStatus('disconnected', 'Using local storage only');
+            loadLocalProgress();
+            updateAllProgress();
+        }
+        
+        function manualSync() {
+            if (config.isConnected) {
+                loadFromServer();
+            } else {
+                alert('Not connected to JSONBin. Click Setup to connect.');
+            }
+        }
+        
+        function updateSyncStatus(status, message) {
+            const el = document.getElementById('syncStatus');
+            const textEl = document.getElementById('syncStatusText');
+            
+            el.className = 'sync-status ' + status;
+            textEl.textContent = message;
+        }
+        
+        function copyShareLink() {
+            const input = document.getElementById('shareLinkUrl');
+            input.select();
+            document.execCommand('copy');
+            alert('Link copied! Share this link with others (they\'ll need the API key too)');
+        }
+        
+        function toggleAct(header) {
+            const content = header.nextElementSibling;
+            content.classList.toggle('open');
+        }
+        
+        function expandAll() {
+            document.querySelectorAll('.act-content').forEach(content => {
+                content.classList.add('open');
+            });
+        }
+        
+        function collapseAll() {
+            document.querySelectorAll('.act-content').forEach(content => {
+                content.classList.remove('open');
+            });
+        }
+        
+        function updateAllProgress() {
+            const acts = ['act1', 'act2', 'act3', 'act4'];
+            let totalCompleted = 0;
+            let totalQuests = 0;
+            
+            acts.forEach(act => {
+                const checkboxes = document.querySelectorAll(`input[data-act="${act}"]`);
+                const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const total = checkboxes.length;
+                
+                totalCompleted += completed;
+                totalQuests += total;
+                
+                const progressSpan = document.querySelector(`.act-progress[data-act="${act}"]`);
+                if (progressSpan) {
+                    progressSpan.textContent = `${completed}/${total}`;
+                }
+            });
+            
+            const percentage = totalQuests > 0 ? Math.round((totalCompleted / totalQuests) * 100) : 0;
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+            
+            document.getElementById('completedCount').textContent = totalCompleted;
+            document.getElementById('totalCount').textContent = totalQuests;
+            document.getElementById('remainingCount').textContent = totalQuests - totalCompleted;
+        }
+        
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone!')) {
+                document.querySelectorAll('.quest-checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                    checkbox.closest('.quest-item').classList.remove('completed');
+                });
+                saveProgress();
+                updateAllProgress();
+            }
+        }
+    </script>
+</body>
+</html>
